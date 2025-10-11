@@ -1,65 +1,62 @@
 def get_student_data():
     students = []
-    num_students = int(input("Enter number of students: "))
+    num = int(input("Enter number of students: "))
 
-    for i in range(num_students):
-        name = input(f"Enter student {i + 1} name: ")
-        while True:
-            try:
-                score = float(input(f"Enter {name}'s score (0-100): "))
-                if 0 <= score <= 100:
-                    break
-                else:
-                    print("Score must be between 0 and 100.")
-            except ValueError:
-                print("Please enter a valid number.")
+    for i in range(num):
+        name = input("Enter student " + str(i + 1) + " name: ")
+        score = float(input("Enter " + name + "'s score: "))
         students.append((name, score))
-    
+
     return students
 
-
-def print_all_students(students):
+def print_students(students):
     print("\nAll students and scores:")
-    for name, score in students:
-        print(f"{name} - {score}")
-
+    for student in students:
+        print(student[0], "-", student[1])
 
 def sum_scores_recursive(scores):
-    if not scores:
+    if len(scores) == 0:
         return 0
-    return scores[0] + sum_scores_recursive(scores[1:])
+    else:
+        return scores[0] + sum_scores_recursive(scores[1:])
 
 
-def get_average_score(students):
-    scores = [score for _, score in students]
+def average_score(students):
+    scores = []
+    for student in students:
+        scores.append(student[1])
     total = sum_scores_recursive(scores)
-    return total / len(scores) if scores else 0
+    return total / len(scores)
 
 
-def get_top_student(students):
-    return max(students, key=lambda x: x[1]) if students else ("None", 0)
+def top_student(students):
+    top = students[0]
+    for student in students:
+        if student[1] > top[1]:
+            top = student
+    return top
 
-
-def get_failed_students(students):
-    return [name for name, score in students if score < 60]
-
+def failed_students(students):
+    failed = []
+    for student in students:
+        if student[1] < 60:
+            failed.append(student[0])
+    return failed
 
 def main():
     students = get_student_data()
-    print_all_students(students)
+    print_students(students)
 
-    average = get_average_score(students)
-    print(f"\nAverage score: {average:.2f}")
+    avg = average_score(students)
+    print("\nAverage score:", round(avg, 1))
 
-    top_name, top_score = get_top_student(students)
-    print(f"Top student: {top_name} ({top_score})")
+    top = top_student(students)
+    print("Top student:", top[0], "(", top[1], ")")
 
-    failed = get_failed_students(students)
-    if failed:
+    failed = failed_students(students)
+    if len(failed) > 0:
         print("Failed students:", ", ".join(failed))
     else:
         print("No students failed.")
 
-
-if __name__ == "__main__":
-    main()
+main()
