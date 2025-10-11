@@ -1,0 +1,65 @@
+def get_student_data():
+    students = []
+    num_students = int(input("Enter number of students: "))
+
+    for i in range(num_students):
+        name = input(f"Enter student {i + 1} name: ")
+        while True:
+            try:
+                score = float(input(f"Enter {name}'s score (0-100): "))
+                if 0 <= score <= 100:
+                    break
+                else:
+                    print("Score must be between 0 and 100.")
+            except ValueError:
+                print("Please enter a valid number.")
+        students.append((name, score))
+    
+    return students
+
+
+def print_all_students(students):
+    print("\nAll students and scores:")
+    for name, score in students:
+        print(f"{name} - {score}")
+
+
+def sum_scores_recursive(scores):
+    if not scores:
+        return 0
+    return scores[0] + sum_scores_recursive(scores[1:])
+
+
+def get_average_score(students):
+    scores = [score for _, score in students]
+    total = sum_scores_recursive(scores)
+    return total / len(scores) if scores else 0
+
+
+def get_top_student(students):
+    return max(students, key=lambda x: x[1]) if students else ("None", 0)
+
+
+def get_failed_students(students):
+    return [name for name, score in students if score < 60]
+
+
+def main():
+    students = get_student_data()
+    print_all_students(students)
+
+    average = get_average_score(students)
+    print(f"\nAverage score: {average:.2f}")
+
+    top_name, top_score = get_top_student(students)
+    print(f"Top student: {top_name} ({top_score})")
+
+    failed = get_failed_students(students)
+    if failed:
+        print("Failed students:", ", ".join(failed))
+    else:
+        print("No students failed.")
+
+
+if __name__ == "__main__":
+    main()
